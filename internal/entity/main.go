@@ -61,7 +61,7 @@ func (mr MainResponse) JSON() (int, MainResponse) {
 }
 
 func BlacklistValidation(field string) validation.RuleFunc {
-	return func(value interface{}) error {
+	return func(value any) error {
 		val, ok := value.(string)
 
 		if !ok {

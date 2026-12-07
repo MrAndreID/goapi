@@ -208,15 +208,15 @@ func (invalidConnPool) PrepareContext(ctx context.Context, query string) (*sql.S
 	return nil, nil
 }
 
-func (invalidConnPool) ExecContext(ctx context.Context, query string, args ...interface{}) (sql.Result, error) {
+func (invalidConnPool) ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error) {
 	return nil, nil
 }
 
-func (invalidConnPool) QueryContext(ctx context.Context, query string, args ...interface{}) (*sql.Rows, error) {
+func (invalidConnPool) QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error) {
 	return nil, nil
 }
 
-func (invalidConnPool) QueryRowContext(ctx context.Context, query string, args ...interface{}) *sql.Row {
+func (invalidConnPool) QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row {
 	return nil
 }
 

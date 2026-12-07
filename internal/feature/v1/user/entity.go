@@ -27,14 +27,14 @@ type DeleteData struct {
 	ID string `param:"id" json:"id"`
 }
 
-func (r CreateData) Validate() interface{} {
+func (r CreateData) Validate() any {
 	return validation.ValidateStruct(&r,
 		validation.Field(&r.Name, validation.Required, validation.By(entity.BlacklistValidation("name"))),
 		validation.Field(&r.Emails, validation.Required, validation.Each(is.Email)),
 	)
 }
 
-func (r ReadData) Validate() interface{} {
+func (r ReadData) Validate() any {
 	return validation.ValidateStruct(&r,
 		validation.Field(&r.Page, is.Digit),
 		validation.Field(&r.Limit, is.Digit),
@@ -46,7 +46,7 @@ func (r ReadData) Validate() interface{} {
 	)
 }
 
-func (r UpdateData) Validate() interface{} {
+func (r UpdateData) Validate() any {
 	return validation.ValidateStruct(&r,
 		validation.Field(&r.ID, validation.Required, is.UUID),
 		validation.Field(&r.Name, validation.By(entity.BlacklistValidation("name"))),
@@ -54,7 +54,7 @@ func (r UpdateData) Validate() interface{} {
 	)
 }
 
-func (r DeleteData) Validate() interface{} {
+func (r DeleteData) Validate() any {
 	return validation.ValidateStruct(&r,
 		validation.Field(&r.ID, validation.Required, is.UUID),
 	)
